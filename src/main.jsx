@@ -1,5 +1,7 @@
 
 import React from "react";
+import { createRoot } from "react-dom/client";
+
 import {
   ArrowUpRight,
   Github,
@@ -7,7 +9,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  Download,
   Code2,
   Database,
   Globe,
@@ -21,8 +22,7 @@ import {
 
 import "./styles.css";
 
-// Image should be saved inside the public folder:
-// public/profile.png
+// Profile image must be inside public/profile.png
 const profileImage = `${import.meta.env.BASE_URL}profile.png`;
 
 function App() {
@@ -120,7 +120,7 @@ function App() {
       </header>
 
       <main>
-        {/* HERO SECTION */}
+        {/* HERO */}
         <section className="hero section" id="home">
           <div className="hero-container">
             <div className="hero-content">
@@ -176,7 +176,10 @@ function App() {
                   <Linkedin />
                 </a>
 
-                <a href="mailto:yourmail@example.com" aria-label="Email">
+                <a
+                  href="mailto:yourmail@example.com"
+                  aria-label="Email"
+                >
                   <Mail />
                 </a>
               </div>
@@ -189,7 +192,7 @@ function App() {
               <div className="portrait-frame">
                 <img
                   src={profileImage}
-                  alt="Sai Sharan wearing a black suit and glasses"
+                  alt="Sai Sharan"
                   className="portrait"
                   onError={(event) => {
                     console.error(
@@ -204,6 +207,7 @@ function App() {
                 <div className="floating-icon">
                   <Code2 size={21} />
                 </div>
+
                 <div>
                   <strong>Developer</strong>
                   <p>Always learning</p>
@@ -218,14 +222,16 @@ function App() {
           </div>
         </section>
 
-        {/* ABOUT SECTION */}
+        {/* ABOUT */}
         <section className="about section" id="about">
           <div className="section-container">
             <div className="section-heading">
               <p className="eyebrow">GET TO KNOW ME</p>
+
               <h2>
                 About <span>Me</span>
               </h2>
+
               <p>
                 A little introduction about who I am and what drives me.
               </p>
@@ -296,28 +302,35 @@ function App() {
           </div>
         </section>
 
-        {/* SKILLS SECTION */}
+        {/* SKILLS */}
         <section className="skills section" id="skills">
           <div className="section-container">
             <div className="section-heading">
               <p className="eyebrow">WHAT I WORK WITH</p>
+
               <h2>
                 Technical <span>Skills</span>
               </h2>
-              <p>Technologies and tools I use and continue to explore.</p>
+
+              <p>
+                Technologies and tools I use and continue to explore.
+              </p>
             </div>
 
             <div className="skills-grid">
               {skills.map((skill, index) => (
                 <div className="skill-card" key={skill.name}>
                   <div className="skill-icon">{skill.icon}</div>
+
                   <div className="skill-details">
                     <span className="skill-number">
                       0{index + 1}
                     </span>
+
                     <h3>{skill.name}</h3>
                     <p>{skill.level}</p>
                   </div>
+
                   <ArrowUpRight className="skill-arrow" />
                 </div>
               ))}
@@ -325,6 +338,7 @@ function App() {
 
             <div className="tools-section">
               <p className="eyebrow">TOOLS & TECHNOLOGIES</p>
+
               <div className="tools-list">
                 {[
                   "VS Code",
@@ -345,14 +359,16 @@ function App() {
           </div>
         </section>
 
-        {/* PROJECTS SECTION */}
+        {/* PROJECTS */}
         <section className="projects section" id="projects">
           <div className="section-container">
             <div className="section-heading">
               <p className="eyebrow">SELECTED WORK</p>
+
               <h2>
                 Featured <span>Projects</span>
               </h2>
+
               <p>
                 A collection of projects that demonstrate my learning and
                 development journey.
@@ -366,6 +382,7 @@ function App() {
                     <span className="project-number">
                       {project.number}
                     </span>
+
                     <span className="project-category">
                       {project.category}
                     </span>
@@ -405,15 +422,19 @@ function App() {
           </div>
         </section>
 
-        {/* JOURNEY SECTION */}
+        {/* JOURNEY */}
         <section className="journey section" id="journey">
           <div className="section-container">
             <div className="section-heading">
               <p className="eyebrow">MY EXPERIENCE SO FAR</p>
+
               <h2>
                 My <span>Journey</span>
               </h2>
-              <p>Education, learning and experiences that shape my growth.</p>
+
+              <p>
+                Education, learning and experiences that shape my growth.
+              </p>
             </div>
 
             <div className="timeline">
@@ -425,6 +446,7 @@ function App() {
 
                   <div className="timeline-content">
                     <span className="timeline-year">{item.year}</span>
+
                     <h3>{item.title}</h3>
                     <h4>{item.place}</h4>
                     <p>{item.description}</p>
@@ -439,7 +461,7 @@ function App() {
           </div>
         </section>
 
-        {/* CONTACT SECTION */}
+        {/* CONTACT */}
         <section className="contact section" id="contact">
           <div className="section-container">
             <div className="contact-box">
@@ -469,6 +491,7 @@ function App() {
               <div className="contact-details">
                 <div className="contact-item">
                   <Mail />
+
                   <div>
                     <span>Email</span>
                     <a href="mailto:yourmail@example.com">
@@ -479,6 +502,7 @@ function App() {
 
                 <div className="contact-item">
                   <Phone />
+
                   <div>
                     <span>Phone</span>
                     <p>+91 XXXXX XXXXX</p>
@@ -487,6 +511,7 @@ function App() {
 
                 <div className="contact-item">
                   <MapPin />
+
                   <div>
                     <span>Location</span>
                     <p>India</p>
@@ -495,8 +520,10 @@ function App() {
 
                 <div className="contact-item">
                   <Linkedin />
+
                   <div>
                     <span>LinkedIn</span>
+
                     <a
                       href="https://linkedin.com/"
                       target="_blank"
@@ -536,4 +563,9 @@ function App() {
   );
 }
 
-export default App;
+// Mount React application into index.html
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
