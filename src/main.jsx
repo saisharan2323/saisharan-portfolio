@@ -4,7 +4,6 @@ import { createRoot } from "react-dom/client";
 
 import {
   ArrowUpRight,
-  Github,
   Linkedin,
   Mail,
   Phone,
@@ -18,6 +17,9 @@ import {
   Award,
   Briefcase,
   ChevronDown,
+  BookOpen,
+  Users,
+  Trophy,
 } from "lucide-react";
 
 import "./styles.css";
@@ -26,72 +28,110 @@ import "./styles.css";
 const profileImage = `${import.meta.env.BASE_URL}profile.png`;
 
 function App() {
+  const email = "saisharan65975@gmail.com";
+  const phone = "+91 7358592295";
+  const linkedIn =
+    "https://linkedin.com/in/sai-sharan-72224536";
+
   const skills = [
-    { name: "Java", level: "Advanced", icon: <Code2 /> },
-    { name: "JavaScript", level: "Intermediate", icon: <Code2 /> },
-    { name: "React.js", level: "Intermediate", icon: <Globe /> },
-    { name: "HTML & CSS", level: "Advanced", icon: <Globe /> },
-    { name: "Python", level: "Intermediate", icon: <Terminal /> },
-    { name: "SQL", level: "Intermediate", icon: <Database /> },
+    { name: "Java", level: "Programming Language", icon: <Code2 /> },
+    { name: "Python", level: "Programming Language", icon: <Terminal /> },
+    { name: "C++", level: "Programming Language", icon: <Code2 /> },
+    { name: "JavaScript", level: "Programming Language", icon: <Globe /> },
+    { name: "Data Structures & Algorithms", level: "Core Concepts", icon: <Database /> },
+    { name: "Git", level: "Development Tool", icon: <Code2 /> },
+    { name: "VS Code", level: "Development Tool", icon: <Terminal /> },
+    { name: "IBM SPSS", level: "Data Tool", icon: <Database /> },
+  ];
+
+  const tools = [
+    "VS Code",
+    "Git",
+    "Canva",
+    "CapCut",
+    "Microsoft Word",
+    "Microsoft PowerPoint",
+    "Microsoft Excel",
+    "IBM SPSS",
   ];
 
   const projects = [
     {
       number: "01",
-      title: "Portfolio Website",
-      category: "Web Development",
+      title: "Snake Game – Nokia Mobile Replica",
+      category: "Python Development",
       description:
-        "A responsive personal portfolio website showcasing my skills, projects, achievements and professional journey.",
-      technologies: ["React", "JavaScript", "CSS"],
-      github: "https://github.com/",
-      demo: "#",
+        "Created a replica of the classic Snake Game inspired by Nokia mobile devices. Used Python for development and implemented the core game concept and functionality.",
+      technologies: ["Python", "Game Development"],
+      date: "January 2025",
+    },
+  ];
+
+  const certifications = [
+    {
+      title: "UI/UX Design",
+      description: "Learning and understanding user interface and user experience design.",
+      icon: <Globe />,
     },
     {
-      number: "02",
-      title: "Payroll Management System",
-      category: "Java Development",
-      description:
-        "An employee payroll management application designed to manage employee information, salary calculations and payroll reports.",
-      technologies: ["Java", "OOP", "Collections", "SQL"],
-      github: "https://github.com/",
-      demo: "#",
+      title: "Powered Cyber Security",
+      description: "Cyber security learning and awareness.",
+      icon: <Award />,
     },
     {
-      number: "03",
-      title: "VK Karate Academy",
-      category: "Web Development",
-      description:
-        "A website concept for a karate academy featuring a login system, protected pages and sports-related information.",
-      technologies: ["HTML", "CSS", "JavaScript"],
-      github: "https://github.com/",
-      demo: "#",
+      title: "Take Your First Step into Open Source with GitHub",
+      description: "Introduction to open-source contribution using GitHub.",
+      icon: <Code2 />,
+    },
+    {
+      title: "Artificial Intelligence",
+      description: "Learning concepts and applications of artificial intelligence.",
+      icon: <Database />,
     },
   ];
 
   const journey = [
     {
-      year: "2023 – 2027",
-      title: "Bachelor of Computer Science Engineering",
-      place: "Panimalar Engineering College",
+      year: "2024 – 2027",
+      title: "Bachelor of Computer Applications (BCA)",
+      place: "Avichi College of Arts and Science",
       description:
-        "Building a strong foundation in computer science, programming, software development and problem-solving.",
+        "Currently pursuing BCA under the University of Madras.",
       icon: <GraduationCap />,
     },
     {
-      year: "2026",
-      title: "Full-Stack Development Learning",
-      place: "Technical Skill Development",
-      description:
-        "Learning Java, JavaScript, React.js, TypeScript, web development and database technologies.",
-      icon: <Briefcase />,
+      year: "2023 – 2024",
+      title: "Higher Secondary – Class XII",
+      place: "Dr. Vimala Convent Matriculation Higher Secondary School",
+      description: "Completed Higher Secondary education with 62.3%.",
+      icon: <BookOpen />,
     },
     {
-      year: "2026",
-      title: "Sports & Karate Achievements",
-      place: "Karate and Sports",
-      description:
-        "Participating in sports and karate activities while developing discipline, leadership and teamwork.",
+      year: "2021 – 2022",
+      title: "Secondary School – Class X",
+      place: "Bharathidasan Matriculation Higher Secondary School",
+      description: "Completed Secondary School education with 49.8%.",
+      icon: <BookOpen />,
+    },
+  ];
+
+  const sportsExperience = [
+    "Certified Karate Coach under Shito-Ryu Nippon Karate Do Kai India.",
+    "Affiliated with Tamil Nadu Sports Karate-Do Association and Karate India Organization.",
+    "Mentored students for national-level tournaments, including the 17th All India Shito-Ryu Open Karate Championship in 2023 and 2024.",
+    "Supported event coordination and served as a referee under Hanshi A. Govindhrajan, 8th Dan Black Belt, Japan.",
+  ];
+
+  const activities = [
+    {
+      title: "Youth Red Cross (YRC)",
+      description: "Recognised with Best Service.",
       icon: <Award />,
+    },
+    {
+      title: "Khelo India",
+      description: "Volunteering experience.",
+      icon: <Users />,
     },
   ];
 
@@ -109,7 +149,8 @@ function App() {
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-            <a href="#journey">Journey</a>
+            <a href="#education">Education</a>
+            <a href="#certifications">Certifications</a>
             <a href="#contact">Contact</a>
           </nav>
 
@@ -126,7 +167,7 @@ function App() {
             <div className="hero-content">
               <p className="eyebrow">
                 <span className="status-dot"></span>
-                AVAILABLE FOR OPPORTUNITIES
+                OPEN TO OPPORTUNITIES
               </p>
 
               <h1>
@@ -136,15 +177,17 @@ function App() {
               </h1>
 
               <h2>
-                Aspiring Software Developer
+                BCA Student
                 <br />
-                <span>& Full-Stack Developer</span>
+                <span>Programmer & Aspiring Developer</span>
               </h2>
 
               <p className="hero-description">
-                I am a Computer Science Engineering student passionate about
-                building meaningful digital experiences, solving problems and
-                developing efficient software applications.
+                I am a Bachelor of Computer Applications student with an
+                interest in software development, programming and
+                problem-solving. I enjoy learning new technologies and
+                building practical applications using Java, Python,
+                JavaScript and other technologies.
               </p>
 
               <div className="hero-buttons">
@@ -152,23 +195,21 @@ function App() {
                   Explore My Work <ArrowUpRight size={18} />
                 </a>
 
-                <a href="#contact" className="secondary-button">
+                <a href={`mailto:${email}`} className="secondary-button">
                   Contact Me <Mail size={17} />
                 </a>
+                <a
+  href={`${import.meta.env.BASE_URL}resume.pdf`}
+  download
+  className="secondary-button"
+>
+  Download Resume <ArrowUpRight size={18} />
+</a>
               </div>
 
               <div className="social-links">
                 <a
-                  href="https://github.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                >
-                  <Github />
-                </a>
-
-                <a
-                  href="https://linkedin.com/"
+                  href={linkedIn}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
@@ -176,10 +217,7 @@ function App() {
                   <Linkedin />
                 </a>
 
-                <a
-                  href="mailto:yourmail@example.com"
-                  aria-label="Email"
-                >
+                <a href={`mailto:${email}`} aria-label="Email">
                   <Mail />
                 </a>
               </div>
@@ -192,7 +230,7 @@ function App() {
               <div className="portrait-frame">
                 <img
                   src={profileImage}
-                  alt="Sai Sharan"
+                  alt="Sai Sharan R"
                   className="portrait"
                   onError={(event) => {
                     console.error(
@@ -209,7 +247,7 @@ function App() {
                 </div>
 
                 <div>
-                  <strong>Developer</strong>
+                  <strong>Programmer</strong>
                   <p>Always learning</p>
                 </div>
               </div>
@@ -242,26 +280,32 @@ function App() {
                 <h3>
                   Passionate about technology.
                   <br />
-                  Focused on building the future.
+                  Focused on continuous learning.
                 </h3>
 
                 <p>
-                  I am Sai Sharan R, a Computer Science Engineering student
-                  with a strong interest in software development and modern
-                  web technologies.
+                  I am Sai Sharan R, currently pursuing a Bachelor of
+                  Computer Applications (BCA) at Avichi College of Arts
+                  and Science, University of Madras.
                 </p>
 
                 <p>
-                  I enjoy exploring new technologies, developing practical
-                  applications and solving programming challenges. I believe
-                  continuous learning and consistency are important for
-                  becoming a better developer.
+                  I have an interest in Java, Python, C++, JavaScript and
+                  Data Structures and Algorithms. I enjoy exploring
+                  programming concepts, learning development tools and
+                  creating practical applications.
                 </p>
 
                 <p>
-                  Along with technology, my involvement in karate and sports
-                  has helped me develop discipline, confidence, teamwork and
-                  leadership skills.
+                  Beyond technology, I am involved in karate coaching,
+                  sports and volunteering activities. These experiences
+                  have helped me develop communication, teamwork,
+                  leadership and discipline.
+                </p>
+
+                <p>
+                  I am willing to relocate anywhere in India for suitable
+                  opportunities.
                 </p>
 
                 <a href="#contact" className="text-link">
@@ -273,29 +317,29 @@ function App() {
                 <div className="info-card">
                   <span className="info-number">01</span>
                   <Code2 />
-                  <h4>Development</h4>
-                  <p>Building practical software and web applications.</p>
+                  <h4>Programming</h4>
+                  <p>Java, Python, C++ and JavaScript.</p>
                 </div>
 
                 <div className="info-card">
                   <span className="info-number">02</span>
                   <Database />
                   <h4>Problem Solving</h4>
-                  <p>Improving logical thinking through programming.</p>
+                  <p>Data Structures and Algorithms.</p>
                 </div>
 
                 <div className="info-card">
                   <span className="info-number">03</span>
-                  <Award />
-                  <h4>Discipline</h4>
-                  <p>Learning consistency through sports and karate.</p>
+                  <Trophy />
+                  <h4>Sports & Coaching</h4>
+                  <p>Karate coaching and sports experience.</p>
                 </div>
 
                 <div className="info-card">
                   <span className="info-number">04</span>
-                  <GraduationCap />
-                  <h4>Continuous Learning</h4>
-                  <p>Exploring technologies and improving my skills.</p>
+                  <Users />
+                  <h4>Volunteering</h4>
+                  <p>Youth Red Cross and Khelo India activities.</p>
                 </div>
               </div>
             </div>
@@ -313,7 +357,8 @@ function App() {
               </h2>
 
               <p>
-                Technologies and tools I use and continue to explore.
+                Programming languages, core concepts and tools from my
+                learning journey.
               </p>
             </div>
 
@@ -324,7 +369,7 @@ function App() {
 
                   <div className="skill-details">
                     <span className="skill-number">
-                      0{index + 1}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
 
                     <h3>{skill.name}</h3>
@@ -340,16 +385,7 @@ function App() {
               <p className="eyebrow">TOOLS & TECHNOLOGIES</p>
 
               <div className="tools-list">
-                {[
-                  "VS Code",
-                  "Git",
-                  "GitHub",
-                  "Firebase",
-                  "Node.js",
-                  "TypeScript",
-                  "MySQL",
-                  "Figma",
-                ].map((tool) => (
+                {tools.map((tool) => (
                   <span className="tool-tag" key={tool}>
                     {tool}
                   </span>
@@ -366,12 +402,12 @@ function App() {
               <p className="eyebrow">SELECTED WORK</p>
 
               <h2>
-                Featured <span>Projects</span>
+                Featured <span>Project</span>
               </h2>
 
               <p>
-                A collection of projects that demonstrate my learning and
-                development journey.
+                A project developed as part of my programming and
+                application-building journey.
               </p>
             </div>
 
@@ -400,21 +436,7 @@ function App() {
                   </div>
 
                   <div className="project-links">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <Github size={17} /> GitHub
-                    </a>
-
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Live Demo <ExternalLink size={16} />
-                    </a>
+                    <span>{project.date}</span>
                   </div>
                 </article>
               ))}
@@ -422,18 +444,18 @@ function App() {
           </div>
         </section>
 
-        {/* JOURNEY */}
-        <section className="journey section" id="journey">
+        {/* EDUCATION */}
+        <section className="journey section" id="education">
           <div className="section-container">
             <div className="section-heading">
-              <p className="eyebrow">MY EXPERIENCE SO FAR</p>
+              <p className="eyebrow">ACADEMIC BACKGROUND</p>
 
               <h2>
-                My <span>Journey</span>
+                My <span>Education</span>
               </h2>
 
               <p>
-                Education, learning and experiences that shape my growth.
+                My academic journey and educational qualifications.
               </p>
             </div>
 
@@ -453,10 +475,156 @@ function App() {
                   </div>
 
                   <span className="timeline-number">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CERTIFICATIONS */}
+        <section className="projects section" id="certifications">
+          <div className="section-container">
+            <div className="section-heading">
+              <p className="eyebrow">CONTINUOUS LEARNING</p>
+
+              <h2>
+                Certifications & <span>Learning</span>
+              </h2>
+
+              <p>
+                Courses and learning experiences that support my
+                technical development.
+              </p>
+            </div>
+
+            <div className="projects-grid">
+              {certifications.map((certificate, index) => (
+                <article className="project-card" key={certificate.title}>
+                  <div className="project-top">
+                    <span className="project-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="project-category">Learning</span>
+                  </div>
+
+                  <div className="project-content">
+                    <div className="skill-icon">{certificate.icon}</div>
+                    <h3>{certificate.title}</h3>
+                    <p>{certificate.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SPORTS & VOLUNTEERING */}
+        <section className="journey section" id="experience">
+          <div className="section-container">
+            <div className="section-heading">
+              <p className="eyebrow">BEYOND TECHNOLOGY</p>
+
+              <h2>
+                Sports & <span>Activities</span>
+              </h2>
+
+              <p>
+                Coaching, volunteering and experiences that helped
+                develop my leadership and teamwork.
+              </p>
+            </div>
+
+            <div className="projects-grid">
+              <article className="project-card">
+                <div className="project-top">
+                  <span className="project-number">01</span>
+                  <span className="project-category">Sports Experience</span>
+                </div>
+
+                <div className="project-content">
+                  <div className="skill-icon">
+                    <Trophy />
+                  </div>
+
+                  <h3>Certified Karate Coach</h3>
+
+                  <p>
+                    All India Shito-Ryu Open Karate Championship
+                  </p>
+
+                  <ul>
+                    {sportsExperience.map((experience, index) => (
+                      <li key={index}>{experience}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+
+              {activities.map((activity, index) => (
+                <article className="project-card" key={activity.title}>
+                  <div className="project-top">
+                    <span className="project-number">
+                      {String(index + 2).padStart(2, "0")}
+                    </span>
+                    <span className="project-category">Volunteering</span>
+                  </div>
+
+                  <div className="project-content">
+                    <div className="skill-icon">{activity.icon}</div>
+                    <h3>{activity.title}</h3>
+                    <p>{activity.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SOFT SKILLS & LANGUAGES */}
+        <section className="skills section" id="additional">
+          <div className="section-container">
+            <div className="section-heading">
+              <p className="eyebrow">PERSONAL STRENGTHS</p>
+
+              <h2>
+                Additional <span>Skills</span>
+              </h2>
+            </div>
+
+            <div className="tools-section">
+              <p className="eyebrow">SOFT SKILLS</p>
+
+              <div className="tools-list">
+                {[
+                  "Communication",
+                  "Teamwork",
+                  "Collaboration",
+                  "Leadership",
+                  "Group Discussions",
+                  "Volunteering",
+                  "Calm Task Handling",
+                  "Dependability",
+                  "Goal-Oriented Work",
+                ].map((skill) => (
+                  <span className="tool-tag" key={skill}>
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="tools-section">
+              <p className="eyebrow">LANGUAGES</p>
+
+              <div className="tools-list">
+                {["English", "Tamil", "Hindi"].map((language) => (
+                  <span className="tool-tag" key={language}>
+                    {language}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -466,7 +634,7 @@ function App() {
           <div className="section-container">
             <div className="contact-box">
               <div className="contact-content">
-                <p className="eyebrow">HAVE A PROJECT IN MIND?</p>
+                <p className="eyebrow">LET'S CONNECT</p>
 
                 <h2>
                   Let's build something
@@ -475,13 +643,13 @@ function App() {
                 </h2>
 
                 <p>
-                  I am interested in learning, collaborating and exploring
-                  opportunities in software development. Feel free to reach
-                  out.
+                  I am interested in applying my knowledge, gaining
+                  practical experience and contributing to meaningful
+                  projects. Feel free to contact me.
                 </p>
 
                 <a
-                  href="mailto:yourmail@example.com"
+                  href={`mailto:${email}`}
                   className="primary-button"
                 >
                   Get In Touch <ArrowUpRight size={18} />
@@ -494,9 +662,7 @@ function App() {
 
                   <div>
                     <span>Email</span>
-                    <a href="mailto:yourmail@example.com">
-                      yourmail@example.com
-                    </a>
+                    <a href={`mailto:${email}`}>{email}</a>
                   </div>
                 </div>
 
@@ -505,7 +671,7 @@ function App() {
 
                   <div>
                     <span>Phone</span>
-                    <p>+91 XXXXX XXXXX</p>
+                    <a href="tel:+917358592295">{phone}</a>
                   </div>
                 </div>
 
@@ -513,8 +679,8 @@ function App() {
                   <MapPin />
 
                   <div>
-                    <span>Location</span>
-                    <p>India</p>
+                    <span>Relocation</span>
+                    <p>Willing to relocate anywhere in India</p>
                   </div>
                 </div>
 
@@ -525,7 +691,7 @@ function App() {
                     <span>LinkedIn</span>
 
                     <a
-                      href="https://linkedin.com/"
+                      href={linkedIn}
                       target="_blank"
                       rel="noreferrer"
                     >
